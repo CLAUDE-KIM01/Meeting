@@ -1,0 +1,3535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GlobalMinutes Pro — 기업용 다국어 실시간 통역 &amp; AI 회의록</title>
+  <style>
+    /* ==========================================================================
+       GlobalMinutes Pro — 100% Self-Contained Embedded Enterprise CSS
+       Zero External CDN Dependencies · Mobile-Maximized Interpretation Mode
+       ========================================================================== */
+    :root {
+      --navy-950: #0b1220;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+
+      --cyan-600: #0891b2;
+      --cyan-500: #06b6d4;
+      --cyan-400: #22d3ee;
+      --cyan-100: #cffafe;
+      --cyan-50: #ecfeff;
+
+      --rose-700: #be123c;
+      --rose-600: #e11d48;
+      --rose-500: #f43f5e;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --amber-800: #92400e;
+      --amber-700: #b45309;
+      --amber-600: #d97706;
+      --amber-200: #fde68a;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+
+      --indigo-700: #4338ca;
+      --indigo-100: #e0e7ff;
+      --indigo-50: #eef2ff;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.22);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --interp-font-size: 26px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--navy-900);
+      background: var(--slate-100);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .modal-backdrop.hidden {
+      display: none !important;
+    }
+
+    /* ==================== APP SHELL ==================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* ==================== TOP HEADER ==================== */
+    .app-header {
+      background: linear-gradient(90deg, var(--navy-950) 0%, var(--navy-900) 60%, #172554 100%);
+      color: var(--white);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 30;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #93c5fd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .view-switcher {
+      display: flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .view-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .view-tab:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .view-tab.active {
+      background: var(--blue-600);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+    }
+
+    .view-tab.interp-active {
+      background: linear-gradient(135deg, #0891b2, #2563eb);
+      color: var(--white);
+      box-shadow: 0 2px 10px rgba(6, 182, 212, 0.4);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+    }
+
+    .api-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      display: inline-block;
+    }
+
+    .api-dot.ready {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .model-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      white-space: nowrap;
+    }
+
+    .test-status-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--navy-800);
+    }
+
+    .test-status-box.ok {
+      background: var(--emerald-50);
+      border-color: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+
+    .test-status-box.err {
+      background: var(--rose-50);
+      border-color: var(--rose-100);
+      color: var(--rose-700);
+    }
+
+    .test-status-box.loading {
+      background: var(--blue-50);
+      border-color: var(--blue-100);
+      color: var(--blue-700);
+    }
+
+    /* ==================== PERSISTENT RECORDING BAR ==================== */
+    .rec-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 9px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+      z-index: 25;
+      position: relative;
+    }
+
+    .rec-bar.is-recording {
+      background: linear-gradient(90deg, #fff5f6 0%, #ffffff 45%, #f8fafc 100%);
+      border-bottom-color: #fecdd3;
+    }
+
+    .rec-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .source-select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .source-select {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--navy-900);
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .source-select:focus {
+      border-color: var(--blue-600);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-rec-start {
+      background: var(--rose-600);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.28);
+    }
+
+    .btn-rec-start:hover:not(:disabled) {
+      background: var(--rose-700);
+    }
+
+    .btn-rec-pause {
+      background: var(--amber-100);
+      color: var(--amber-800);
+      border: 1px solid var(--amber-200);
+    }
+
+    .btn-rec-pause:hover:not(:disabled) {
+      background: #fde68a;
+    }
+
+    .btn-rec-stop {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    .btn-rec-stop:hover:not(:disabled) {
+      background: var(--navy-800);
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--blue-700);
+    }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--navy-800);
+      border: 1px solid var(--slate-300);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--slate-200);
+    }
+
+    .btn-indigo {
+      background: var(--indigo-50);
+      color: var(--indigo-700);
+      border: 1px solid var(--indigo-100);
+    }
+
+    .btn-indigo:hover:not(:disabled) {
+      background: var(--indigo-100);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      color: var(--white);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--emerald-700);
+    }
+
+    .btn-danger-soft {
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-100);
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      background: var(--rose-100);
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--white);
+      display: inline-block;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--slate-400);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot.live {
+      background: var(--rose-600);
+      animation: pulseRing 1.3s infinite;
+    }
+
+    .pulse-dot.paused {
+      background: var(--amber-600);
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+
+    /* Telemetry Strip */
+    .rec-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+    }
+
+    .timer-text {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: 0.03em;
+    }
+
+    .status-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--slate-200);
+      color: var(--slate-600);
+    }
+
+    .status-chip.live {
+      background: var(--rose-100);
+      color: var(--rose-700);
+    }
+
+    .status-chip.paused {
+      background: var(--amber-100);
+      color: var(--amber-800);
+    }
+
+    .waveform-box {
+      width: 110px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .waveform-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dual-meters {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 122px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
+    .meter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    .meter-label {
+      width: 34px;
+      flex-shrink: 0;
+    }
+
+    .meter-track {
+      flex: 1;
+      height: 6px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill-mic {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .meter-fill-sys {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #0891b2);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-600);
+      white-space: nowrap;
+    }
+
+    .info-pill.wakelock-on {
+      background: var(--emerald-50);
+      border-color: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+
+    /* Mixer Popover */
+    .mixer-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 290px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .mixer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--slate-100);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .mixer-channel {
+      margin-bottom: 12px;
+    }
+
+    .mixer-channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mixer-slider {
+      width: 100%;
+      accent-color: var(--blue-600);
+      cursor: pointer;
+    }
+
+    /* ==================== WORKSPACE AREA ==================== */
+    .workspace-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ==================== VIEW 1: MINUTES WORKSPACE ==================== */
+    .minutes-view {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 296px;
+      flex-shrink: 0;
+      background: var(--white);
+      border-right: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 20;
+    }
+
+    .sidebar-top {
+      padding: 14px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue-600);
+      background: var(--white);
+    }
+
+    .sidebar-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 20px 10px;
+    }
+
+    .date-group-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--slate-500);
+      padding: 10px 8px 5px 8px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .meeting-card {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .meeting-card:hover {
+      border-color: var(--blue-500);
+      background: var(--slate-50);
+    }
+
+    .meeting-card.active {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+
+    .meeting-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .meeting-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .meeting-delete-btn {
+      color: var(--slate-400);
+      font-size: 13px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .meeting-delete-btn:hover {
+      color: var(--rose-600);
+      background: var(--rose-50);
+    }
+
+    .meeting-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--slate-500);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-blue { background: var(--blue-100); color: var(--blue-700); }
+    .badge-emerald { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-800); }
+    .badge-rose { background: var(--rose-100); color: var(--rose-700); }
+    .badge-slate { background: var(--slate-200); color: var(--navy-700); }
+    .badge-cyan { background: var(--cyan-100); color: var(--cyan-600); }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 35;
+    }
+
+    /* Right Editor Scroll Area */
+    .editor-scroll {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      padding: 18px 22px 48px 22px;
+      background: var(--slate-100);
+    }
+
+    .doc-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Action Toolbar */
+    .doc-toolbar {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .doc-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .doc-toolbar-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+    }
+
+    .doc-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* AI Analysis Progress Banner */
+    .analysis-banner {
+      background: linear-gradient(90deg, #eff6ff 0%, #ecfeff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .analysis-banner.warning {
+      background: var(--amber-50);
+      border-color: var(--amber-200);
+    }
+
+    .analysis-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .analysis-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #bfdbfe;
+      border-top-color: var(--blue-600);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.14);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-600), var(--cyan-500));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Document Paper Card */
+    .doc-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .doc-banner-head {
+      background: linear-gradient(135deg, var(--navy-900) 0%, #1e3a8a 100%);
+      color: var(--white);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .doc-banner-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+
+    .doc-banner-h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-body {
+      padding: 22px 24px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--slate-100);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Form Controls inside Document */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group.span-2 {
+      grid-column: span 2;
+    }
+
+    .field-group.span-3 {
+      grid-column: span 3;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--slate-600);
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--navy-900);
+      font-size: 13px;
+      outline: none;
+      transition: all 0.14s ease;
+    }
+
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      border-color: var(--blue-600);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 82px;
+      line-height: 1.6;
+    }
+
+    /* Bullet Editor */
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullet-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bullet-marker {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      margin-top: 13px;
+      flex-shrink: 0;
+    }
+
+    .row-del-btn {
+      width: 30px;
+      height: 34px;
+      border-radius: 8px;
+      color: var(--slate-400);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .row-del-btn:hover {
+      background: var(--rose-50);
+      color: var(--rose-600);
+    }
+
+    /* Dedicated Original-Language Verification Panel */
+    .amber-panel {
+      background: var(--amber-50);
+      border: 1.5px solid var(--amber-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .amber-panel .section-head {
+      border-bottom-color: rgba(217, 119, 6, 0.22);
+    }
+
+    .amber-note {
+      font-size: 12px;
+      color: var(--amber-800);
+      margin: 0 0 10px 0;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+
+    .amber-panel .table-wrap {
+      border-color: var(--amber-200);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 12.5px;
+    }
+
+    .data-table th {
+      background: var(--slate-100);
+      color: var(--navy-800);
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--slate-200);
+      white-space: nowrap;
+    }
+
+    .amber-panel .data-table th {
+      background: var(--amber-100);
+      color: var(--amber-800);
+      border-bottom-color: var(--amber-200);
+    }
+
+    .data-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--slate-100);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cell-input, .cell-textarea, .cell-select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      font-size: 12.5px;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    .cell-input:hover, .cell-textarea:hover, .cell-select:hover {
+      background: var(--slate-50);
+      border-color: var(--slate-200);
+    }
+
+    .cell-input:focus, .cell-textarea:focus, .cell-select:focus {
+      background: var(--white);
+      border-color: var(--blue-500);
+    }
+
+    .cell-textarea {
+      resize: vertical;
+      min-height: 46px;
+    }
+
+    /* Discussion Cards */
+    .discussion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .discussion-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: var(--slate-50);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .discussion-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       VIEW 2: FULL-VIEWPORT MOBILE-MAXIMIZED INTERPRETATION MODE (통역 모드)
+       ========================================================================== */
+    .interp-view {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      background: #0b1120;
+      color: #f8fafc;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .interp-view.theme-light {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Ultra-Slim Single-Row Top Bar (52px desktop, 48px mobile) */
+    .interp-slim-bar {
+      height: 52px;
+      flex-shrink: 0;
+      background: #0f172a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 15;
+    }
+
+    .interp-view.theme-light .interp-slim-bar {
+      background: #ffffff;
+      border-bottom-color: var(--slate-200);
+    }
+
+    .interp-view.focus-mode .interp-slim-bar,
+    .interp-view.focus-mode .interp-drawer {
+      display: none !important;
+    }
+
+    .slim-left, .slim-center, .slim-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .slim-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .slim-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .interp-view.theme-light .slim-btn {
+      color: var(--navy-800);
+      background: var(--slate-100);
+      border-color: var(--slate-200);
+    }
+
+    .interp-view.theme-light .slim-btn:hover {
+      background: var(--slate-200);
+    }
+
+    .slim-btn.icon-only {
+      width: 34px;
+      padding: 0;
+      font-size: 13px;
+    }
+
+    .slim-btn.rec-start {
+      background: var(--rose-600);
+      border-color: var(--rose-600);
+      color: #ffffff;
+    }
+
+    .slim-btn.rec-pause {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .interp-view.theme-light .slim-btn.rec-pause {
+      background: var(--amber-100);
+      border-color: var(--amber-200);
+      color: var(--amber-800);
+    }
+
+    .slim-btn.rec-stop {
+      background: #334155;
+      border-color: #475569;
+      color: #ffffff;
+    }
+
+    .slim-btn.drawer-open {
+      background: var(--blue-600);
+      border-color: var(--blue-500);
+      color: #ffffff;
+    }
+
+    .slim-active-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22d3ee;
+    }
+
+    .slim-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .interp-view.theme-light .slim-timer-pill {
+      background: var(--slate-100);
+      border-color: var(--slate-200);
+    }
+
+    .slim-timer-text {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #f8fafc;
+    }
+
+    .interp-view.theme-light .slim-timer-text {
+      color: var(--navy-900);
+    }
+
+    /* Collapsible Interpretation Control Drawer */
+    .interp-drawer {
+      flex-shrink: 0;
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 12;
+      max-height: 46vh;
+      overflow-y: auto;
+    }
+
+    .interp-view.theme-light .interp-drawer {
+      background: #f8fafc;
+      border-bottom-color: var(--slate-200);
+    }
+
+    .drawer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .interp-select {
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .interp-view.theme-light .interp-select {
+      background: var(--white);
+      color: var(--navy-900);
+      border-color: var(--slate-300);
+    }
+
+    .font-control-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 7px;
+      border-radius: 9px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      flex-wrap: wrap;
+    }
+
+    .interp-view.theme-light .font-control-bar {
+      background: var(--white);
+      border-color: var(--slate-300);
+    }
+
+    .font-btn {
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .font-btn:hover, .font-btn.active {
+      background: var(--blue-600);
+      color: var(--white);
+    }
+
+    .interp-view.theme-light .font-btn {
+      color: var(--navy-800);
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+    }
+
+    .interp-view.theme-light .font-btn.active {
+      background: var(--blue-600);
+      color: var(--white);
+      border-color: var(--blue-600);
+    }
+
+    .font-slider {
+      width: 74px;
+      accent-color: #22d3ee;
+      cursor: pointer;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .interp-view.theme-light .toggle-chip {
+      background: var(--white);
+      border-color: var(--slate-300);
+      color: var(--navy-800);
+    }
+
+    .toggle-chip input {
+      accent-color: #06b6d4;
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .drawer-status-line {
+      font-size: 11.5px;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .interp-view.theme-light .drawer-status-line {
+      color: var(--slate-600);
+      border-top-color: var(--slate-200);
+    }
+
+    /* Maximized Interpretation Canvas */
+    .interp-stage {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 18px 28px 18px;
+      position: relative;
+    }
+
+    .interp-feed {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .interp-empty {
+      border: 1.5px dashed #334155;
+      border-radius: var(--radius-xl);
+      padding: 36px 20px;
+      text-align: center;
+      color: #94a3b8;
+      background: rgba(30, 41, 59, 0.35);
+      margin-top: 12px;
+    }
+
+    .interp-view.theme-light .interp-empty {
+      border-color: var(--slate-300);
+      background: var(--white);
+      color: var(--slate-500);
+    }
+
+    /* Hide Original Text Toggle Support */
+    .interp-view.hide-original .sub-original-line {
+      display: none !important;
+    }
+
+    /* Live Subtitle Card */
+    .sub-card {
+      background: #131c2e;
+      border: 1px solid #24324a;
+      border-left: 4px solid #38bdf8;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      transition: all 0.18s ease;
+    }
+
+    .sub-card.role-interp {
+      border-left-color: #a78bfa;
+    }
+
+    .sub-card.has-alert {
+      border-color: #f59e0b;
+      border-left-color: #f59e0b;
+      background: #231c10;
+    }
+
+    .interp-view.theme-light .sub-card {
+      background: var(--white);
+      border-color: var(--slate-200);
+      border-left: 4px solid var(--blue-600);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .interp-view.theme-light .sub-card.role-interp {
+      border-left-color: #7c3aed;
+    }
+
+    .interp-view.theme-light .sub-card.has-alert {
+      background: var(--amber-50);
+      border-color: var(--amber-200);
+      border-left-color: var(--amber-600);
+    }
+
+    .sub-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .sub-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .lang-EN { background: #1d4ed8; color: #ffffff; }
+    .lang-ZH { background: #dc2626; color: #ffffff; }
+    .lang-KO { background: #059669; color: #ffffff; }
+    .lang-JA { background: #db2777; color: #ffffff; }
+    .lang-DE { background: #d97706; color: #ffffff; }
+
+    .role-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .role-pill.interpreter {
+      background: rgba(167, 139, 250, 0.18);
+      color: #ddd6fe;
+      border-color: rgba(167, 139, 250, 0.4);
+    }
+
+    .interp-view.theme-light .role-pill {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border-color: var(--blue-100);
+    }
+
+    .interp-view.theme-light .role-pill.interpreter {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
+
+    .stage-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .stage-pill.streaming {
+      background: rgba(250, 204, 21, 0.18);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .stage-pill.refined {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .interp-view.theme-light .stage-pill.streaming {
+      background: var(--amber-100);
+      color: var(--amber-800);
+      border-color: var(--amber-200);
+    }
+
+    .interp-view.theme-light .stage-pill.refined {
+      background: var(--emerald-100);
+      color: var(--emerald-700);
+      border-color: #a7f3d0;
+    }
+
+    .sub-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .sub-main-text {
+      font-size: var(--interp-font-size);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+      color: #ffffff;
+      margin: 2px 0 6px 0;
+    }
+
+    .interp-view.theme-light .sub-main-text {
+      color: var(--navy-900);
+    }
+
+    .sub-original-line {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.55);
+      line-height: 1.4;
+    }
+
+    .interp-view.theme-light .sub-original-line {
+      color: var(--slate-600);
+      background: var(--slate-50);
+    }
+
+    .sub-alert-box {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .interp-view.theme-light .sub-alert-box {
+      background: var(--amber-100);
+      color: var(--amber-800);
+      border-color: var(--amber-600);
+    }
+
+    .sub-details {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .sub-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .sub-literal-box {
+      margin-top: 5px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    .interp-view.theme-light .sub-literal-box {
+      background: var(--slate-100);
+      color: var(--slate-600);
+    }
+
+    /* Floating "↓ 최신 통역" Button */
+    .jump-latest-btn {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 56;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.94);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .jump-latest-btn:hover {
+      background: var(--blue-700);
+    }
+
+    /* Focus Mode Floating Control Pill (Bottom-Right) */
+    .focus-pill {
+      position: fixed;
+      right: 14px;
+      bottom: 16px;
+      z-index: 58;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    .interp-view.focus-mode .focus-pill {
+      display: inline-flex;
+    }
+
+    .focus-pill-btn {
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .focus-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .focus-pill-btn.exit {
+      background: var(--blue-600);
+      color: #ffffff;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-header.blue { background: var(--blue-700); }
+    .modal-header.amber { background: var(--amber-700); }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      color: #cbd5e1;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 7px;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--navy-800);
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .guide-card {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
+    .guide-card-title {
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .guide-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    /* ==================== TOAST NOTIFICATIONS ==================== */
+    .toast-stack {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--blue-500);
+      line-height: 1.45;
+      animation: toastIn 0.2s ease;
+    }
+
+    .toast.success { border-left-color: #10b981; }
+    .toast.warning { border-left-color: #f59e0b; }
+    .toast.error { border-left-color: #f43f5e; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 960px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 290px;
+        max-width: 85vw;
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+        z-index: 45;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+      }
+
+      .editor-scroll {
+        padding: 12px 12px 36px 12px;
+      }
+
+      .doc-body {
+        padding: 16px 14px 24px 14px;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-group.span-2, .field-group.span-3 {
+        grid-column: span 1;
+      }
+
+      .waveform-box {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Ultra-compact mobile Interpretation Mode for ~90%+ subtitle area */
+      .interp-slim-bar {
+        height: 48px;
+        padding: 0 8px;
+        gap: 4px;
+      }
+
+      .slim-left, .slim-center, .slim-right {
+        gap: 4px;
+      }
+
+      .slim-btn {
+        height: 32px;
+        padding: 0 7px;
+        font-size: 11.5px;
+      }
+
+      .slim-btn.icon-only {
+        width: 32px;
+      }
+
+      .slim-timer-pill {
+        height: 32px;
+        padding: 0 6px;
+        gap: 4px;
+      }
+
+      .slim-timer-text {
+        font-size: 11.5px;
+      }
+
+      .interp-stage {
+        padding: 8px 10px 24px 10px;
+      }
+
+      .interp-feed {
+        gap: 8px;
+      }
+
+      .sub-card {
+        padding: 10px 12px;
+        border-radius: 10px;
+      }
+
+      .sub-card-top {
+        margin-bottom: 4px;
+      }
+
+      .interp-drawer {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .interp-empty {
+        padding: 26px 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 8px 12px;
+        flex-wrap: wrap;
+      }
+
+      .view-switcher {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .view-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 7px 10px;
+      }
+
+      .rec-bar {
+        padding: 8px 12px;
+      }
+
+      .hdr-btn span.hide-xs {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== 1. TOP HEADER BAR ==================== -->
+    <header class="app-header">
+      <div class="header-left">
+        <button id="btnMobileSidebar" class="mobile-menu-btn" type="button" title="회의 목록 열기" aria-label="회의 목록 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">GlobalMinutes Pro</span>
+            <span class="brand-sub">다국어 원어 우선 AI 회의록 · 6시간+ 장시간 녹음 · 실시간 통역</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="view-switcher" aria-label="화면 모드 전환">
+        <button id="tabMinutesView" class="view-tab active" type="button">📋 회의록 관리</button>
+        <button id="tabInterpView" class="view-tab" type="button">🌐 실시간 통역 모드</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btnLoadSample" class="hdr-btn" type="button" title="샘플 다국어 회의 불러오기">
+          <span>✨</span><span class="hide-xs">샘플 다국어 회의</span>
+        </button>
+        <span id="activeModelBadge" class="model-pill-badge" title="현재 활성화된 Gemini AI 모델">🤖 gemini-3.8-flash</span>
+        <button id="btnOpenSettings" class="hdr-btn" type="button" title="API 키 및 환경 설정">
+          <span id="apiKeyDot" class="api-dot"></span>
+          <span>⚙️</span><span class="hide-xs">설정 (API 키)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. PERSISTENT RECORDING & AUDIO CONTROL BAR ==================== -->
+    <section id="recBar" class="rec-bar" aria-label="녹음 및 오디오 제어">
+      <div class="rec-group">
+        <div class="source-select-wrap">
+          <select id="selectAudioSource" class="source-select" title="오디오 입력 소스 선택">
+            <option value="mic">🎙️ 마이크 전용 (대면/모바일)</option>
+            <option value="pc-mix">💻 PC 화상회의 (마이크+PC소리)</option>
+            <option value="pc-only">🔊 PC 소리만 (웨비나/청취)</option>
+          </select>
+
+          <button id="btnToggleMixer" class="btn btn-indigo btn-sm" type="button" title="마이크 및 PC 소리 볼륨 믹서">
+            🎚️ 믹서
+          </button>
+
+          <div id="mixerPopover" class="mixer-popover hidden">
+            <div class="mixer-head">
+              <span>🎚️ 실시간 오디오 믹서</span>
+              <button id="btnCloseMixer" type="button" style="font-size:15px;color:#64748b;font-weight:800;">✕</button>
+            </div>
+            <div class="mixer-channel">
+              <div class="mixer-channel-top">
+                <span>🎙️ 내 마이크</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span id="micGainVal" style="font-family:var(--font-mono);color:var(--blue-600);">100%</span>
+                  <button id="btnMuteMic" type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px;font-size:11px;">음소거</button>
+                </div>
+              </div>
+              <input id="sliderMicGain" class="mixer-slider" type="range" min="0" max="200" value="100" />
+            </div>
+            <div class="mixer-channel">
+              <div class="mixer-channel-top">
+                <span>💻 PC / 상대방 소리</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span id="sysGainVal" style="font-family:var(--font-mono);color:var(--cyan-600);">100%</span>
+                  <button id="btnMuteSys" type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px;font-size:11px;">음소거</button>
+                </div>
+              </div>
+              <input id="sliderSysGain" class="mixer-slider" type="range" min="0" max="200" value="100" />
+            </div>
+            <p style="margin:0;font-size:11px;color:#64748b;line-height:1.45;">
+              * Teams·Zoom 화상회의 시 이어폰을 착용해도 상대방 목소리와 내 마이크가 함께 믹싱되어 녹음 및 실시간 통역됩니다.
+            </p>
+          </div>
+        </div>
+
+        <button id="btnRecStart" class="btn btn-rec-start" type="button">
+          <span class="rec-dot"></span>
+          <span>녹음 시작</span>
+        </button>
+
+        <button id="btnRecPause" class="btn btn-rec-pause hidden" type="button">
+          ⏸️ 일시정지
+        </button>
+
+        <button id="btnRecStop" class="btn btn-rec-stop hidden" type="button">
+          ⏹️ 녹음 종료 (자동 회의록 작성)
+        </button>
+
+        <button id="btnOpenDnd" class="btn btn-secondary btn-sm" type="button" title="녹음 중 전화 및 알림 차단 안내">
+          🔕 방해금지 안내
+        </button>
+      </div>
+
+      <div class="rec-telemetry">
+        <div class="timer-pill">
+          <span id="recPulseDot" class="pulse-dot"></span>
+          <span id="recStatusText" class="status-chip">대기</span>
+          <span id="recTimer" class="timer-text">00:00:00</span>
+        </div>
+
+        <div class="waveform-box" title="실시간 오디오 파형">
+          <canvas id="waveformCanvas" width="110" height="30"></canvas>
+        </div>
+
+        <div class="dual-meters" title="실시간 입력 레벨 미터">
+          <div class="meter-row">
+            <span class="meter-label">마이크</span>
+            <div class="meter-track"><div id="meterMicBar" class="meter-fill-mic"></div></div>
+          </div>
+          <div class="meter-row">
+            <span class="meter-label" style="color:var(--cyan-600);">PC소리</span>
+            <div class="meter-track"><div id="meterSysBar" class="meter-fill-sys"></div></div>
+          </div>
+        </div>
+
+        <div class="meta-badges">
+          <span id="chunkBadge" class="info-pill">저장 조각: 0개 · 6시간+ 대응</span>
+          <span id="wakeLockBadge" class="info-pill">화면켜짐: 대기</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MAIN WORKSPACE AREA ==================== -->
+    <main class="workspace-area">
+      <!-- ==================== VIEW 1: MEETING MINUTES WORKSPACE ==================== -->
+      <div id="minutesView" class="minutes-view">
+        <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+        <aside id="sidebar" class="sidebar" aria-label="일자별 회의 목록">
+          <div class="sidebar-top">
+            <button id="btnNewMeeting" class="btn btn-primary" type="button" style="width:100%;">
+              + 새 회의 시작
+            </button>
+            <button id="btnUploadExternalAudio" class="btn btn-secondary btn-sm" type="button" style="width:100%;">
+              📂 외부 오디오 불러오기 (MP3/M4A/WAV)
+            </button>
+            <input id="inputExternalAudio" type="file" accept="audio/*,.mp3,.m4a,.wav,.webm,.ogg" class="hidden" />
+            <input id="searchMeetings" class="search-input" type="search" placeholder="회의 주제, 참석자, 내용 검색..." />
+          </div>
+          <div id="meetingListContainer" class="sidebar-list"></div>
+        </aside>
+
+        <section class="editor-scroll" aria-label="회의록 작성 및 편집 영역">
+          <div class="doc-container">
+            <div class="doc-toolbar">
+              <div class="doc-toolbar-left">
+                <span id="toolbarDocTitle" class="doc-toolbar-title">회의록</span>
+                <span id="toolbarDocStatus" class="badge badge-emerald">작성 완료</span>
+                <span id="toolbarChunkInfo" class="badge badge-slate">오디오 조각 0개</span>
+              </div>
+              <div class="doc-toolbar-actions">
+                <button id="btnReanalyzeAI" class="btn btn-indigo btn-sm" type="button">✨ AI 재분석</button>
+                <button id="btnDownloadDoc" class="btn btn-secondary btn-sm" type="button">📄 Word (.doc) 다운로드</button>
+                <button id="btnOpenGmail" class="btn btn-emerald btn-sm" type="button">✉️ Gmail 발송</button>
+                <button id="btnSaveMeeting" class="btn btn-primary btn-sm" type="button">💾 저장</button>
+              </div>
+            </div>
+
+            <div id="analysisBanner" class="analysis-banner hidden">
+              <div class="analysis-top">
+                <div class="analysis-title">
+                  <span id="analysisSpinner" class="spinner"></span>
+                  <span id="analysisTitleText">AI 회의록 자동 분석 준비 중...</span>
+                </div>
+                <div id="analysisBannerActions" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+              </div>
+              <div id="analysisProgressWrap" class="progress-track">
+                <div id="analysisProgressFill" class="progress-fill"></div>
+              </div>
+              <div id="analysisDetailText" style="font-size:12px;color:#334155;"></div>
+            </div>
+
+            <article class="doc-card">
+              <div class="doc-banner-head">
+                <div>
+                  <div class="doc-banner-kicker">ENTERPRISE MULTILINGUAL MEETING MINUTES · ORIGINAL-LANGUAGE-FIRST</div>
+                  <h1 id="docHeaderPreview" class="doc-banner-h1">회의록 양식</h1>
+                </div>
+                <span class="badge" style="background:rgba(255,255,255,0.16);color:#ffffff;padding:5px 11px;font-size:11.5px;">
+                  원어 우선 검증 적용
+                </span>
+              </div>
+
+              <div class="doc-body">
+                <!-- 1. 기본 정보 -->
+                <div class="section-block">
+                  <div class="section-head">
+                    <h2 class="section-title"><span class="section-num">1</span> 기본 정보</h2>
+                    <span style="font-size:11.5px;color:var(--slate-500);">수정 내용은 자동 또는 [저장] 버튼으로 보관됩니다</span>
+                  </div>
+                  <div class="meta-grid">
+                    <div class="field-group">
+                      <label class="field-label" for="inputDate">일자 (Date)</label>
+                      <input id="inputDate" class="field-input" type="date" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="inputDuration">회의 시간</label>
+                      <input id="inputDuration" class="field-input" type="text" placeholder="예: 01:45:20 (14:00~15:45)" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="inputLanguages">사용 언어</label>
+                      <input id="inputLanguages" class="field-input" type="text" placeholder="예: 한국어, 영어, 중국어 (통역 포함)" />
+                    </div>
+                    <div class="field-group span-3">
+                      <label class="field-label" for="inputTitle">주제 (Topic)</label>
+                      <input id="inputTitle" class="field-input" type="text" placeholder="회의 주제를 입력하세요" />
+                    </div>
+                    <div class="field-group span-3">
+                      <label class="field-label" for="inputAttendees">참석자 (Attendees)</label>
+                      <input id="inputAttendees" class="field-input" type="text" placeholder="소속, 직급, 성명 및 화자 구분 입력" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. 주요사항 -->
+                <div class="section-block">
+                  <div class="section-head">
+                    <h2 class="section-title"><span class="section-num">2</span> 주요사항 (Key Highlights &amp; Decisions)</h2>
+                    <button id="btnAddHighlight" class="btn btn-secondary btn-sm" type="button">+ 항목 추가</button>
+                  </div>
+                  <div id="highlightsList" class="bullet-list"></div>
+                </div>
+
+                <!-- 3. 원어 vs 통역 대조 노트 -->
+                <div class="section-block amber-panel">
+                  <div class="section-head">
+                    <h2 class="section-title" style="color:var(--amber-800);">
+                      <span class="section-num" style="background:var(--amber-600);">3</span>
+                      원어 vs 통역 대조 노트 (Original-Language-First Verification Log)
+                    </h2>
+                    <button id="btnAddComparison" class="btn btn-secondary btn-sm" type="button" style="background:#ffffff;border-color:var(--amber-200);color:var(--amber-800);">
+                      + 대조 항목 추가
+                    </button>
+                  </div>
+                  <p class="amber-note">
+                    ⚠️ 다국어 회의 중 통역사의 수치·일정·규격 오역 또는 누락이 감지되면 <strong>원어 발화 우선</strong>으로 교정 확정하여 기록합니다.
+                  </p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th style="width:27%;">원어 발화 (언어)</th>
+                          <th style="width:23%;">통역 내용</th>
+                          <th style="width:28%;">원어 우선 최종 확정 내용</th>
+                          <th style="width:18%;">차이 / 주의사항</th>
+                          <th style="width:4%;"></th>
+                        </tr>
+                      </thead>
+                      <tbody id="comparisonTbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- 4. 회의내용 -->
+                <div class="section-block">
+                  <div class="section-head">
+                    <h2 class="section-title"><span class="section-num">4</span> 회의내용 (화자별 · 안건별 상세)</h2>
+                    <button id="btnAddDiscussion" class="btn btn-secondary btn-sm" type="button">+ 안건 추가</button>
+                  </div>
+                  <div id="discussionList" class="discussion-list"></div>
+                </div>
+
+                <!-- 5. 마일스톤 -->
+                <div class="section-block">
+                  <div class="section-head">
+                    <h2 class="section-title"><span class="section-num">5</span> 마일스톤 (Milestones)</h2>
+                    <button id="btnAddMilestone" class="btn btn-secondary btn-sm" type="button">+ 행 추가</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th style="width:32%;">단계 / 항목</th>
+                          <th style="width:18%;">목표 일정</th>
+                          <th style="width:16%;">상태</th>
+                          <th style="width:30%;">비고</th>
+                          <th style="width:4%;"></th>
+                        </tr>
+                      </thead>
+                      <tbody id="milestonesTbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- 6. 액션아이템 -->
+                <div class="section-block">
+                  <div class="section-head">
+                    <h2 class="section-title"><span class="section-num">6</span> 액션아이템 (Action Items)</h2>
+                    <button id="btnAddAction" class="btn btn-secondary btn-sm" type="button">+ 행 추가</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th style="width:34%;">과제 내용</th>
+                          <th style="width:18%;">담당자</th>
+                          <th style="width:16%;">마감일</th>
+                          <th style="width:13%;">우선순위</th>
+                          <th style="width:15%;">상태</th>
+                          <th style="width:4%;"></th>
+                        </tr>
+                      </thead>
+                      <tbody id="actionsTbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW 2: FULL-VIEWPORT MOBILE-OPTIMIZED INTERPRETATION MODE ==================== -->
+      <div id="interpView" class="interp-view hidden" aria-label="실시간 통역 모드">
+        <!-- 1. Ultra-Slim Single-Row Top Bar (48px mobile / 52px desktop) -->
+        <div class="interp-slim-bar">
+          <div class="slim-left">
+            <button id="btnBackToMinutes" class="slim-btn" type="button" title="회의록 화면으로 돌아가기 (녹음 유지)">
+              ← 회의록
+            </button>
+          </div>
+
+          <div class="slim-center">
+            <div class="slim-timer-pill" title="백그라운드 녹음 타이머">
+              <span id="slimPulseDot" class="pulse-dot"></span>
+              <span id="slimTimerText" class="slim-timer-text">00:00:00</span>
+            </div>
+            <button id="btnSlimRecStart" class="slim-btn rec-start icon-only" type="button" title="녹음 시작">●</button>
+            <button id="btnSlimRecPause" class="slim-btn rec-pause icon-only hidden" type="button" title="녹음 일시정지/재개">⏸</button>
+            <button id="btnSlimRecStop" class="slim-btn rec-stop icon-only hidden" type="button" title="녹음 종료 및 회의록 자동 작성">⏹</button>
+          </div>
+
+          <div class="slim-right">
+            <button id="btnSlimFontDec" class="slim-btn icon-only" type="button" title="통역 글씨 작게">A-</button>
+            <button id="btnSlimFontInc" class="slim-btn icon-only" type="button" title="통역 글씨 크게">A+</button>
+            <button id="btnToggleInterpDrawer" class="slim-btn icon-only" type="button" title="통역 상세 설정 열기/닫기">
+              ⚙️
+              <span id="drawerLiveDot" class="slim-active-dot hidden"></span>
+            </button>
+            <button id="btnToggleFocusMode" class="slim-btn icon-only" type="button" title="전체화면 집중 모드">⛶</button>
+          </div>
+        </div>
+
+        <!-- 2. Collapsible Interpretation Control Drawer (Collapsed by default on mobile!) -->
+        <div id="interpDrawer" class="interp-drawer hidden">
+          <div class="drawer-row">
+            <button id="btnStartLiveInterp" class="btn btn-primary btn-sm" type="button">
+              🌐 실시간 AI 통역 시작
+            </button>
+            <button id="btnRunSimulation" class="btn btn-emerald btn-sm" type="button">
+              ▶ 통역 시뮬레이션
+            </button>
+
+            <select id="selectInterpEngine" class="interp-select" title="실시간 통역 엔진 선택">
+              <option value="gemini-vad">엔진 A: 다국어 자동감지 스트리밍</option>
+              <option value="webspeech-hybrid">엔진 B: 초저지연 Web Speech</option>
+            </select>
+
+            <select id="selectTargetLang" class="interp-select" title="통역 출력 목표 언어">
+              <option value="한국어">출력: 한국어 (KO)</option>
+              <option value="영어">출력: 영어 (EN)</option>
+              <option value="중국어">출력: 중국어 (ZH)</option>
+              <option value="일본어">출력: 일본어 (JA)</option>
+              <option value="독일어">출력: 독일어 (DE)</option>
+            </select>
+
+            <span id="drawerAudioSourceBadge" class="badge badge-cyan" style="padding:4px 8px;">🎙️ 마이크</span>
+          </div>
+
+          <div class="drawer-row">
+            <div class="font-control-bar" title="통역 자막 글씨 크기 조절">
+              <input id="sliderFontSize" class="font-slider" type="range" min="16" max="48" value="24" />
+              <span id="fontSizeLabel" style="font-family:var(--font-mono);font-size:11px;font-weight:800;min-width:34px;text-align:center;">24px</span>
+              <button class="font-btn font-preset" data-size="18" type="button">작게</button>
+              <button class="font-btn font-preset active" data-size="24" type="button">보통</button>
+              <button class="font-btn font-preset" data-size="32" type="button">크게</button>
+              <button class="font-btn font-preset" data-size="42" type="button">특대</button>
+            </div>
+
+            <label class="toggle-chip" title="모바일에서 끄면 번역 문장만 더 넓게 표시됩니다">
+              <input id="toggleShowOriginal" type="checkbox" checked />
+              <span>원문 함께 보기</span>
+            </label>
+
+            <button id="btnToggleInterpTheme" class="btn btn-secondary btn-sm" type="button">☀️ 라이트</button>
+            <button id="btnSaveInterpToMinutes" class="btn btn-indigo btn-sm" type="button">📥 회의록 반영</button>
+            <button id="btnClearInterp" class="btn btn-danger-soft btn-sm" type="button">초기화</button>
+          </div>
+
+          <div class="drawer-status-line">
+            <span id="interpStatusLine">엔진 대기 중 · ⚙️ 버튼으로 이 설정창을 접으면 통역 화면이 최대화됩니다.</span>
+            <span id="interpCounterLine">자막 0건 · 오역 감지 0건</span>
+          </div>
+        </div>
+
+        <!-- 3. Maximized Live Subtitle Canvas (~90% mobile height, 100% in Focus Mode) -->
+        <div id="interpStage" class="interp-stage">
+          <div id="interpFeed" class="interp-feed">
+            <div id="interpEmptyState" class="interp-empty">
+              <div style="font-size:28px;margin-bottom:8px;">🌐</div>
+              <div style="font-size:15px;font-weight:800;margin-bottom:6px;color:inherit;">실시간 다국어 2단계 통역 대기 중</div>
+              <p style="margin:0 auto 14px auto;max-width:520px;font-size:12.5px;line-height:1.55;">
+                영어·중국어·한국어·일본어·독일어 발화를 <strong>1단계 무지연 직역(⚡)</strong>으로 먼저 띄우고,
+                문장이 끝나면 <strong>2단계 비즈니스 문장(✓)</strong>으로 자동 다듬어 보여줍니다.
+              </p>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                <button id="btnEmptyStartInterp" class="btn btn-primary btn-sm" type="button">🌐 실시간 AI 통역 시작</button>
+                <button id="btnEmptyRunSim" class="btn btn-emerald btn-sm" type="button">▶ 통역 시뮬레이션 바로 체험</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Jump-to-Latest Button -->
+        <button id="btnJumpLatest" class="jump-latest-btn hidden" type="button">↓ 최신 통역</button>
+
+        <!-- Focus/Maximize Mode Floating Control Pill -->
+        <div id="focusPill" class="focus-pill">
+          <button id="btnFocusRecPause" class="focus-pill-btn hidden" type="button" title="일시정지/재개">⏸</button>
+          <button id="btnFocusRecStop" class="focus-pill-btn hidden" type="button" title="녹음 종료">⏹</button>
+          <button id="btnFocusFontDec" class="focus-pill-btn" type="button" title="글씨 작게">A-</button>
+          <button id="btnFocusFontInc" class="focus-pill-btn" type="button" title="글씨 크게">A+</button>
+          <button id="btnExitFocusMode" class="focus-pill-btn exit" type="button">✕ 일반화면</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS ==================== -->
+  <div id="modalSettings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="settingsTitle" class="modal-title">⚙️ 환경 설정 및 Gemini API 키</h3>
+        <button class="modal-close" data-close-modal type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label" for="settingApiKey">Gemini API Key (브라우저 로컬에만 안전하게 저장)</label>
+          <div style="display:flex;gap:6px;">
+            <input id="settingApiKey" class="field-input" type="password" placeholder="AIzaSy... 형태의 Gemini API 키 입력" />
+            <button id="btnToggleApiVisible" class="btn btn-secondary btn-sm" type="button">보기</button>
+          </div>
+          <span style="font-size:11.5px;color:var(--slate-500);">
+            Google AI Studio에서 발급한 API 키를 입력하면 녹음 종료 시 자동 회의록 작성과 실시간 AI 통역이 활성화됩니다.
+          </span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="field-group">
+            <label class="field-label" for="settingModel">AI 분석 모델 (404 시 자동 복구)</label>
+            <select id="settingModel" class="field-select">
+              <option value="gemini-3.8-flash">gemini-3.8-flash (최신 기본 · 권장)</option>
+              <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+              <option value="gemini-3.0-flash">gemini-3.0-flash</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (고정밀)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="settingChunkMin">장시간 녹음 자동 분할 단위</label>
+            <select id="settingChunkMin" class="field-select">
+              <option value="5">5분 단위 (초안정)</option>
+              <option value="10">10분 단위 (6시간+ 권장)</option>
+              <option value="15">15분 단위</option>
+              <option value="30">30분 단위</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="settingCustomModel">직접 모델명 입력 (선택 · 비워두면 위 선택 모델 사용)</label>
+          <input id="settingCustomModel" class="field-input" type="text" placeholder="예: gemini-3.8-flash (특정 모델 지정 시 입력)" />
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnDiscoverModels" class="btn btn-indigo btn-sm" type="button">
+            🔄 내 API 키의 사용 가능 모델 자동 조회
+          </button>
+          <button id="btnTestApiConnection" class="btn btn-emerald btn-sm" type="button">
+            ⚡ API 연결 및 모델 테스트
+          </button>
+        </div>
+
+        <div id="apiTestResultBox" class="test-status-box hidden"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="field-group">
+            <label class="field-label" for="settingDefaultLang">기본 통역 출력 언어</label>
+            <select id="settingDefaultLang" class="field-select">
+              <option value="한국어">한국어</option>
+              <option value="영어">영어</option>
+              <option value="중국어">중국어</option>
+              <option value="일본어">일본어</option>
+              <option value="독일어">독일어</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="settingDefaultGmailTo">기본 Gmail 수신자 (선택)</label>
+            <input id="settingDefaultGmailTo" class="field-input" type="email" placeholder="team@company.com" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="settingDefaultLang">기본 통역 출력 언어</label>
+          <select id="settingDefaultLang" class="field-select">
+            <option value="한국어">한국어</option>
+            <option value="영어">영어</option>
+            <option value="중국어">중국어</option>
+            <option value="일본어">일본어</option>
+            <option value="독일어">독일어</option>
+          </select>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-title">💾 로컬 저장소 현황 (IndexedDB / 메모리 폴백)</div>
+          <p id="storageSummaryText">회의록 0건 · 오디오 조각 0개 (0.0 MB)</p>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button id="btnExportJson" class="btn btn-secondary btn-sm" type="button">📦 전체 데이터 백업 (.json)</button>
+            <button id="btnResetAllData" class="btn btn-danger-soft btn-sm" type="button">🗑️ 전체 데이터 초기화</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal type="button">닫기</button>
+        <button id="btnSaveSettings" class="btn btn-primary" type="button">설정 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DND GUIDE ==================== -->
+  <div id="modalDnd" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dndTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="dndTitle" class="modal-title">🔕 녹음 중 전화 · 알림 차단 (방해 금지 안내)</h3>
+        <button class="modal-close" data-close-modal type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:12.5px;color:var(--slate-600);line-height:1.55;">
+          웹 브라우저 보안 정책상 앱이 휴대폰/PC의 OS 전화 수신을 직접 차단할 수 없으므로, 장시간 녹음 전 아래 3초 설정을 켜두시면 전화·메신저 알림 없이 완벽하게 녹음됩니다.
+        </p>
+        <div class="guide-card">
+          <div class="guide-card-title">📱 삼성 갤럭시 (권장: 방해 금지 / 모드 및 루틴)</div>
+          <p>
+            1) 상단 상태바를 내려 <strong>[방해 금지]</strong> 아이콘을 터치하세요.<br/>
+            2) 자동화 팁: <strong>[설정 → 모드 및 루틴 → 루틴 추가]</strong>에서 '언제: 특정 앱 실행(브라우저)' → '무엇을: 방해 금지 켜기'를 설정하면 더욱 편리합니다.
+          </p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">🍎 아이폰 (iOS 집중 모드)</div>
+          <p>우측 상단에서 아래로 쓸어내려 제어 센터 열기 → <strong>[집중 모드 → 방해 금지]</strong>를 활성화하세요.</p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">💻 Windows 11 노트북 &amp; Teams / Zoom</div>
+          <p>
+            1) 작업표시줄 우측 하단 시계 클릭 → <strong>[방해 금지]</strong> 켜기.<br/>
+            2) PC 화상회의 소리 캡처 시 메신저 알림음이 섞이지 않도록 Teams / Outlook / Slack 상태를 <strong>[방해 금지]</strong>로 전환하세요.
+          </p>
+        </div>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--emerald-50);border:1px solid var(--emerald-100);color:var(--emerald-700);font-size:12px;font-weight:700;">
+          ✓ 화면 꺼짐 방지(Wake Lock) 기능은 녹음 시작 시 앱이 자동으로 활성화합니다.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close-modal type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PC AUDIO SHARE GUIDE ==================== -->
+  <div id="modalPcAudioGuide" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pcGuideTitle">
+    <div class="modal-dialog">
+      <div class="modal-header blue">
+        <h3 id="pcGuideTitle" class="modal-title">💻 PC 시스템 오디오 공유 체크 안내</h3>
+        <button class="modal-close" data-close-modal type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="padding:11px 13px;border-radius:10px;background:var(--rose-50);border:1px solid var(--rose-100);color:var(--rose-700);font-weight:700;font-size:12.5px;">
+          ⚠️ 선택한 화면/탭에 <strong>오디오 공유</strong>가 체크되지 않아 PC 소리가 연결되지 않았습니다.
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">1) Teams / Zoom / Webex 데스크톱 앱 사용 시</div>
+          <p>
+            화면 공유 팝업에서 <strong>[전체 화면]</strong> 탭 클릭 → 모니터 화면 선택 → 좌측 하단
+            <strong>☑ [시스템 오디오도 공유]</strong>를 반드시 체크한 뒤 <strong>[공유]</strong>를 누르세요.
+          </p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-card-title">2) Chrome / Edge 웹 화상회의 (Google Meet 등)</div>
+          <p>
+            화면 공유 팝업에서 <strong>[Chrome / Edge 탭]</strong> 선택 → 회의 탭 클릭 → 하단
+            <strong>☑ [탭 오디오도 공유]</strong>를 체크한 뒤 <strong>[공유]</strong>를 누르세요.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal type="button">닫기</button>
+        <button id="btnRetryPcAudio" class="btn btn-primary" type="button">다시 선택하여 녹음 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GMAIL SEND ==================== -->
+  <div id="modalGmail" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gmailTitle">
+    <div class="modal-dialog" style="max-width:640px;">
+      <div class="modal-header" style="background:#047857;">
+        <h3 id="gmailTitle" class="modal-title">✉️ Gmail로 회의록 송부</h3>
+        <button class="modal-close" data-close-modal type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field-group">
+            <label class="field-label" for="gmailTo">받는 사람 (To)</label>
+            <input id="gmailTo" class="field-input" type="email" placeholder="example@company.com (쉼표로 구분)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="gmailCc">참조 (CC)</label>
+            <input id="gmailCc" class="field-input" type="email" placeholder="선택 입력" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gmailSubject">메일 제목</label>
+          <input id="gmailSubject" class="field-input" type="text" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gmailBody">메일 본문 (자동 생성 · 수정 가능)</label>
+          <textarea id="gmailBody" class="field-textarea" style="min-height:190px;font-size:12.5px;"></textarea>
+        </div>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--blue-50);border:1px solid var(--blue-100);color:var(--blue-700);font-size:12px;">
+          💡 <strong>[.doc 다운로드 + Gmail 열기]</strong>를 누르면 Word(.doc) 회의록 파일이 PC/모바일에 자동 다운로드되며, 수신자·제목·본문이 채워진 Gmail 작성 창이 바로 열립니다. 다운로드된 .doc 파일을 첨부해 발송하세요.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnCopyGmailBody" class="btn btn-secondary" type="button">📋 본문 복사</button>
+        <button class="btn btn-secondary" data-close-modal type="button">닫기</button>
+        <button id="btnLaunchGmail" class="btn btn-emerald" type="button">📄 .doc 다운로드 + Gmail 열기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM DIALOG ==================== -->
+  <div id="modalConfirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog" style="max-width:420px;">
+      <div class="modal-header amber">
+        <h3 id="confirmTitle" class="modal-title">확인</h3>
+        <button class="modal-close" data-close-modal type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;line-height:1.6;font-size:13.5px;"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="btnConfirmCancel" class="btn btn-secondary" type="button">취소</button>
+        <button id="btnConfirmOk" class="btn btn-rec-start" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ======================================================================
+         1. SAFE STORAGE LAYER (localStorage + IndexedDB with Memory Fallbacks)
+         ====================================================================== */
+      const memoryKV = new Map();
+      const SafeStorage = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            if (raw === null || raw === undefined) return fallback;
+            return JSON.parse(raw);
+          } catch (e) {
+            return memoryKV.has(key) ? memoryKV.get(key) : fallback;
+          }
+        },
+        set(key, val) {
+          memoryKV.set(key, val);
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {
+            // Fallback handled via memoryKV
+          }
+        },
+        remove(key) {
+          memoryKV.delete(key);
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {
+            // ignore
+          }
+        }
+      };
+
+      const AudioChunkStore = (() => {
+        const DB_NAME = 'GlobalMinutesProDB_v2';
+        const STORE_NAME = 'audioChunks';
+        let dbPromise = null;
+        const memChunks = new Map();
+
+        function openDB() {
+          if (dbPromise) return dbPromise;
+          dbPromise = new Promise((resolve) => {
+            try {
+              if (!window.indexedDB) {
+                resolve(null);
+                return;
+              }
+              const req = window.indexedDB.open(DB_NAME, 1);
+              req.onupgradeneeded = (ev) => {
+                const db = ev.target.result;
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                  const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                  store.createIndex('meetingId', 'meetingId', { unique: false });
+                }
+              };
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => resolve(null);
+            } catch (e) {
+              resolve(null);
+            }
+          });
+          return dbPromise;
+        }
+
+        async function saveChunk(record) {
+          const list = memChunks.get(record.meetingId) || [];
+          list.push(record);
+          memChunks.set(record.meetingId, list);
+
+          const db = await openDB();
+          if (!db) return;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readwrite');
+              tx.objectStore(STORE_NAME).put(record);
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            } catch (e) {
+              resolve();
+            }
+          });
+        }
+
+        async function getChunksByMeeting(meetingId) {
+          const db = await openDB();
+          if (!db) return (memChunks.get(meetingId) || []).slice().sort((a, b) => a.index - b.index);
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readonly');
+              const idx = tx.objectStore(STORE_NAME).index('meetingId');
+              const req = idx.getAll(meetingId);
+              req.onsuccess = () => {
+                const res = (req.result || []).sort((a, b) => a.index - b.index);
+                resolve(res.length ? res : (memChunks.get(meetingId) || []));
+              };
+              req.onerror = () => resolve(memChunks.get(meetingId) || []);
+            } catch (e) {
+              resolve(memChunks.get(meetingId) || []);
+            }
+          });
+        }
+
+        async function getAllStats() {
+          const db = await openDB();
+          if (!db) {
+            let count = 0;
+            let bytes = 0;
+            memChunks.forEach((arr) => {
+              count += arr.length;
+              arr.forEach((c) => { bytes += (c.size || 0); });
+            });
+            return { count, bytes };
+          }
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readonly');
+              const req = tx.objectStore(STORE_NAME).getAll();
+              req.onsuccess = () => {
+                const items = req.result || [];
+                const bytes = items.reduce((acc, c) => acc + (c.size || (c.blob ? c.blob.size : 0)), 0);
+                resolve({ count: items.length, bytes });
+              };
+              req.onerror = () => resolve({ count: 0, bytes: 0 });
+            } catch (e) {
+              resolve({ count: 0, bytes: 0 });
+            }
+          });
+        }
+
+        async function deleteByMeeting(meetingId) {
+          memChunks.delete(meetingId);
+          const db = await openDB();
+          if (!db) return;
+          const chunks = await getChunksByMeeting(meetingId);
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readwrite');
+              const store = tx.objectStore(STORE_NAME);
+              chunks.forEach((c) => store.delete(c.id));
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            } catch (e) {
+              resolve();
+            }
+          });
+        }
+
+        async function clearAll() {
+          memChunks.clear();
+          const db = await openDB();
+          if (!db) return;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readwrite');
+              tx.objectStore(STORE_NAME).clear();
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            } catch (e) {
+              resolve();
+            }
+          });
+        }
+
+        return { saveChunk, getChunksByMeeting, getAllStats, deleteByMeeting, clearAll };
+      })();
+
+      /* ======================================================================
+         2. UTILITIES & DEFAULT SAMPLE DATA
+         ====================================================================== */
+      const STORAGE_MEETINGS_KEY = 'gmpro_meetings_v2';
+      const STORAGE_SETTINGS_KEY = 'gmpro_settings_v2';
+
+      function todayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function nowTimeStr() {
+        return new Date().toTimeString().slice(0, 8);
+      }
+
+      function genId(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+        const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${hh}:${mm}:${ss}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function createSampleMeeting() {
+        return {
+          id: 'sample_multilingual_01',
+          date: todayISO(),
+          duration: '02:15:00 (14:00 ~ 16:15)',
+          title: '[샘플] 글로벌 SOFC 자동화 설비 기술 사양 및 납기 협의 (한·영·중·독)',
+          languages: '한국어, 영어(EN), 중국어(ZH), 독일어(DE) · 통역 대조 완료',
+          attendees: '김형보 팀장(한국 본사), Jonathan Tunbridge(영국 기술총괄), 李凯 부총경리(중국 파트너), Dr. Klaus Weber(독일 레이저 설비), 통역사 2명',
+          status: 'AI 분석 완료',
+          chunkCount: 0,
+          highlights: [
+            '레이저 가공 모듈의 허용 공차를 원어 사양 기준 ±0.05mm로 최종 확정(통역 중 0.5mm 오역 즉시 교정).',
+            '1차 시제품(Pilot Line) 출하 목표일을 원어 발화 기준 3월 15일(FAT 완료 기준)으로 합의.',
+            '중국 측 품질 검증용 GDL 코팅 샘플 200매는 2월 20일까지 선적 완료 예정.',
+            '3자 비밀유지계약(NDA) 부속 기술서류는 영문 원본을 법적 우선 기준으로 채택.'
+          ],
+          comparisonLog: [
+            {
+              originalSpeech: '[EN] "Laser drilling tolerance must remain strictly within ±0.05mm, and FAT shipment is locked for March 15."',
+              interpretedSpeech: '[통역] "레이저 가공 공차는 0.5mm 수준으로 맞추고, 출하는 3월 말경 진행하겠습니다."',
+              finalDecision: '공차 ±0.05mm 엄수 및 FAT 선적일 3월 15일 확정 (영문 원어 우선)',
+              note: '수치 10배 오역(0.05mm vs 0.5mm) 및 납기 2주 차이 교정'
+            },
+            {
+              originalSpeech: '[ZH] "我们要求200片样品必须在2月20日前抵达潍坊工厂，含完整检验报告。"',
+              interpretedSpeech: '[통역] "샘플 200장을 2월 중에 공장으로 보내주시면 됩니다."',
+              finalDecision: '샘플 200매 2월 20일 이전 웨이팡 공장 도착 + 전수 검사성적서 동봉 필수',
+              note: '구체 기한(2월 20일) 및 검사성적서 조건 누락 보완'
+            },
+            {
+              originalSpeech: '[DE] "Die Ersatzteilgarantie beträgt 24 Monate ab Abnahme, nicht ab Versanddatum."',
+              interpretedSpeech: '[통역] "예비부품 보증기간은 선적일 기준 2년입니다."',
+              finalDecision: '예비부품 보증 24개월 기산점: 선적일이 아닌 현장 검수(SAT) 완료일 기준',
+              note: '보증 기산점 오역(Abnahme=검수 vs Versand=선적) 교정'
+            }
+          ],
+          discussion: [
+            {
+              topic: '1. 고속 레이저 드릴링 모듈 정밀도 및 검수 기준',
+              speaker: 'Jonathan Tunbridge (EN) / Dr. Klaus Weber (DE)',
+              content: '고속 양산 공정에서 셀 파손 방지를 위해 ±0.05mm 공차 유지가 필수임을 재확인함. 독일 설비팀은 광학 보정 센서 추가 시 추가 비용 없이 사이클 타임 1.2초 이내 달성이 가능하다고 답변함.'
+            },
+            {
+              topic: '2. 중국 현지 파일럿 라인 일정 및 샘플 검증 절차',
+              speaker: '李凯 부총경리 (ZH) / 김형보 팀장 (KO)',
+              content: '2월 20일까지 GDL 코팅 샘플 200매와 영문·중문 검사성적서를 웨이팡 공장에 납품하기로 합의. 현지 설치 엔지니어 3명 비자 및 출장 일정은 3월 초 확정하기로 함.'
+            },
+            {
+              topic: '3. 계약서 보증 기산점 및 3자 기술 문서 관리',
+              speaker: '전체 참석자 (KO/EN/ZH/DE)',
+              content: '독일 측 원어 발언을 반영하여 예비부품 24개월 보증 기산점을 현장 검수(SAT) 완료일로 명시. 모든 기술 변경 요청(ECR)은 영문 원본 기준으로 주간 회의에서 추적 관리.'
+            }
+          ],
+          milestones: [
+            { stage: 'GDL 코팅 샘플 200매 및 성적서 납품', targetDate: '2026-02-20', status: '진행 중', note: '웨이팡 공장 도착 기준' },
+            { stage: '고속 레이저 모듈 FAT(공장 출하 검수)', targetDate: '2026-03-15', status: '예정', note: '공차 ±0.05mm 검증 필수' },
+            { stage: '현지 라인 설치 및 SAT 완료', targetDate: '2026-04-30', status: '예정', note: '24개월 보증 기산점' }
+          ],
+          actionItems: [
+            { task: '레이저 공차 ±0.05mm 및 SAT 기산점 반영 수정 견적/사양서 송부', owner: '김형보 팀장', dueDate: '2026-02-10', priority: '높음', status: '진행 중' },
+            { task: 'GDL 샘플 200매 품질 검사성적서(영/중) 작성 및 특송 발송', owner: '품질·생산기술팀', dueDate: '2026-02-16', priority: '높음', status: '대기' },
+            { task: '영국·독일 광학 보정 센서 적용 FAT 체크리스트 공유', owner: 'Jonathan / Dr. Weber', dueDate: '2026-02-18', priority: '중간', status: '대기' }
+          ],
+          liveTranscript: []
+        };
+      }
+
+      function createBlankMeeting() {
+        return {
+          id: genId('mtg'),
+          date: todayISO(),
+          duration: '00:00:00',
+          title: `신규 회의 (${todayISO()})`,
+          languages: '한국어, 영어, 중국어 (자동 감지)',
+          attendees: '',
+          status: '작성 중',
+          chunkCount: 0,
+          highlights: [''],
+          comparisonLog: [],
+          discussion: [{ topic: '안건 1', speaker: '', content: '' }],
+          milestones: [{ stage: '', targetDate: '', status: '예정', note: '' }],
+          actionItems: [{ task: '', owner: '', dueDate: '', priority: '중간', status: '대기' }],
+          liveTranscript: []
+        };
+      }
+
+      /* ======================================================================
+         3. APPLICATION STATE
+         ====================================================================== */
+      const isMobileViewport = () => window.innerWidth <= 768;
+
+      const state = {
+        view: 'minutes',
+        settings: Object.assign({
+          apiKey: '',
+          model: 'gemini-3.8-flash',
+          customModel: '',
+          chunkMinutes: 10,
+          targetLang: '한국어',
+          defaultGmailTo: '',
+          discoveredModels: []
+        }, SafeStorage.get(STORAGE_SETTINGS_KEY, {})),
+
+        meetings: [],
+// ... existing code ... -->
+      function persistSettings() {
+        SafeStorage.set(STORAGE_SETTINGS_KEY, state.settings);
+        updateApiDotUI();
+        updateActiveModelBadge();
+      }
+
+      function getEffectiveModelId() {
+        const custom = (state.settings.customModel || '').trim();
+        if (custom) return custom.replace(/^models\//i, '');
+        return (state.settings.model || 'gemini-3.8-flash').replace(/^models\//i, '');
+      }
+
+      function updateActiveModelBadge() {
+        const badge = el('activeModelBadge');
+        if (!badge) return;
+        badge.textContent = `🤖 ${getEffectiveModelId()}`;
+      }
+
+      function updateApiDotUI() {
+// ... existing code ... -->
+      function extractJsonFromText(text) {
+        const cleaned = String(text || '').trim();
+        const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        const candidate = fenceMatch ? fenceMatch[1].trim() : cleaned;
+        const firstBrace = candidate.indexOf('{');
+        const lastBrace = candidate.lastIndexOf('}');
+        if (firstBrace >= 0 && lastBrace > firstBrace) {
+          return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
+        }
+        return JSON.parse(candidate);
+      }
+
+      function sanitizeMimeType(mime) {
+        return String(mime || 'audio/webm').split(';')[0].trim() || 'audio/webm';
+      }
+
+      function parseModelVersionScore(modelId) {
+        const m = String(modelId || '').match(/gemini-(\d+)(?:\.(\d+))?/i);
+        if (!m) return 0;
+        const major = parseInt(m[1], 10) || 0;
+        const minor = parseInt(m[2] || '0', 10) || 0;
+        return major * 100 + minor;
+      }
+
+      function rankCandidateModels(modelIds) {
+        const uniq = Array.from(new Set((modelIds || []).map((x) => String(x || '').replace(/^models\//i, '').trim()).filter(Boolean)));
+        return uniq.sort((a, b) => {
+          const aLower = a.toLowerCase();
+          const bLower = b.toLowerCase();
+          const aIsFlash = aLower.includes('flash') && !aLower.includes('lite');
+          const bIsFlash = bLower.includes('flash') && !bLower.includes('lite');
+          const aIsPro = aLower.includes('pro');
+          const bIsPro = bLower.includes('pro');
+
+          // Prefer standard Flash multimodal models first, then Pro, then others
+          const aTier = aIsFlash ? 3 : (aLower.includes('flash') ? 2 : (aIsPro ? 1 : 0));
+          const bTier = bIsFlash ? 3 : (bLower.includes('flash') ? 2 : (bIsPro ? 1 : 0));
+          if (aTier !== bTier) return bTier - aTier;
+
+          // Higher semantic version wins (e.g. 3.8 > 3.5 > 3.0 > 2.5 > 2.0)
+          const verDiff = parseModelVersionScore(b) - parseModelVersionScore(a);
+          if (verDiff !== 0) return verDiff;
+
+          // Prefer non-experimental / stable over exp/preview when version ties
+          const aExp = /(exp|preview|thinking)/i.test(aLower) ? 1 : 0;
+          const bExp = /(exp|preview|thinking)/i.test(bLower) ? 1 : 0;
+          return aExp - bExp;
+        });
+      }
+
+      async function discoverAvailableModels(apiKeyOverride) {
+        const key = (apiKeyOverride || state.settings.apiKey || '').trim();
+        if (!key) throw new Error('Gemini API 키를 먼저 입력해주세요.');
+
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        if (!resp.ok) {
+          const errText = await resp.text().catch(() => '');
+          throw new Error(`모델 목록 조회 실패 (${resp.status}): ${errText.slice(0, 160)}`);
+        }
+
+        const data = await resp.json();
+        const rawModels = Array.isArray(data.models) ? data.models : [];
+        const excludedRe = /(embedding|aqa|imagen|veo|tts|audio-only|robotics|computer-use|learnlm|gemma)/i;
+
+        const filtered = rawModels
+          .filter((m) => {
+            const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+            const id = String(m.name || '').replace(/^models\//i, '');
+            if (!methods.includes('generateContent')) return false;
+            if (!/^gemini-/i.test(id)) return false;
+            if (excludedRe.test(id)) return false;
+            return true;
+          })
+          .map((m) => String(m.name || '').replace(/^models\//i, ''));
+
+        const ranked = rankCandidateModels(filtered);
+        state.settings.discoveredModels = ranked;
+        populateModelSelectOptions(ranked);
+        persistSettings();
+        return ranked;
+      }
+
+      function populateModelSelectOptions(discoveredList) {
+        const sel = el('settingModel');
+        if (!sel) return;
+        const defaults = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.0-flash', 'gemini-2.5-pro'];
+        const merged = Array.from(new Set([
+          ...(Array.isArray(discoveredList) ? discoveredList : []),
+          state.settings.model,
+          ...defaults
+        ].filter(Boolean)));
+
+        sel.innerHTML = merged.map((id, idx) => {
+          const isVerified = Array.isArray(discoveredList) && discoveredList.includes(id);
+          const tag = isVerified ? (idx === 0 ? ' (자동 조회 · 권장)' : ' (사용 가능)') : (id === 'gemini-3.8-flash' ? ' (기본 권장)' : '');
+          return `<option value="${escapeHtml(id)}">${escapeHtml(id + tag)}</option>`;
+        }).join('');
+
+        if (state.settings.model && merged.includes(state.settings.model)) {
+          sel.value = state.settings.model;
+        }
+      }
+
+      async function callGeminiAPI(parts, jsonMode = true, options = {}) {
+        const key = (options.apiKey || state.settings.apiKey || '').trim();
+        if (!key) throw new Error('Gemini API 키가 설정되지 않았습니다.');
+
+        // Always sanitize audio MIME types before sending
+        const sanitizedParts = (parts || []).map((p) => {
+          if (p && p.inlineData) {
+            return {
+              inlineData: {
+                mimeType: sanitizeMimeType(p.inlineData.mimeType),
+                data: p.inlineData.data
+              }
+            };
+          }
+          return p;
+        });
+
+        const tried = new Set();
+        let currentModel = (options.model || getEffectiveModelId() || 'gemini-3.8-flash').replace(/^models\//i, '');
+        let fallbackQueue = [];
+        let lastError = null;
+        const maxAttempts = 4; // Initial + up to 3 fallback candidates
+
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+          tried.add(currentModel);
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(currentModel)}:generateContent?key=${encodeURIComponent(key)}`;
+
+          const payload = {
+            contents: [{ role: 'user', parts: sanitizedParts }],
+            generationConfig: { temperature: 0.2 }
+          };
+          if (jsonMode) payload.generationConfig.responseMimeType = 'application/json';
+
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (resp.ok) {
+            const data = await resp.json();
+            const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+              ? data.candidates[0].content.parts.map((p) => p.text || '').join('')
+              : '';
+            return text;
+          }
+
+          const errText = await resp.text().catch(() => '');
+          lastError = new Error(`Gemini API 오류 (${resp.status}): ${errText.slice(0, 220)}`);
+
+          const isModelGone = resp.status === 404 || /(no longer available|not found|deprecated|is not supported)/i.test(errText);
+          if (!isModelGone) {
+            throw lastError;
+          }
+
+          // Self-Healing Fallback: 1) Extract suggested replacement from error message
+          const suggested = [];
+          const regex = /models\/(gemini-[a-zA-Z0-9._-]+)/g;
+          let match;
+          while ((match = regex.exec(errText)) !== null) {
+            if (match[1] && !tried.has(match[1])) suggested.push(match[1]);
+          }
+
+          // 2) Discover available models from ListModels API if queue is empty
+          if (fallbackQueue.length === 0) {
+            try {
+              const discovered = await discoverAvailableModels(key);
+              fallbackQueue = discovered.filter((m) => !tried.has(m));
+            } catch (e) {
+              fallbackQueue = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.0-flash'].filter((m) => !tried.has(m));
+            }
+          }
+
+          const prioritized = Array.from(new Set([...suggested, ...fallbackQueue])).filter((m) => !tried.has(m));
+          if (!prioritized.length) {
+            throw lastError;
+          }
+
+          const nextModel = prioritized[0];
+          fallbackQueue = prioritized.slice(1);
+          currentModel = nextModel;
+
+          // Persist working replacement model & notify user
+          state.settings.model = nextModel;
+          state.settings.customModel = '';
+          populateModelSelectOptions(state.settings.discoveredModels);
+          persistSettings();
+          showToast(`지원 종료된 모델 감지 → ${nextModel}으로 자동 전환하여 재시도합니다`, 'warning');
+        }
+
+        throw lastError || new Error('사용 가능한 Gemini 모델을 찾지 못했습니다.');
+      }
+// ... existing code ... -->
+          if (chunks.length <= 2) {
+            showAnalysisBanner({
+              spinning: true,
+              progress: 35,
+              title: `AI 원어 우선 회의록 자동 분석 중... (모델: ${getEffectiveModelId()})`,
+              detail: `저장된 오디오 ${chunks.length}개 조각과 실시간 통역 로그를 분석하고 있습니다.`
+            });
+// ... existing code ... -->
+            for (let i = 0; i < chunks.length; i++) {
+              const pct = Math.round(((i + 1) / (chunks.length + 1)) * 85);
+              showAnalysisBanner({
+                spinning: true,
+                progress: pct,
+                title: `장시간 회의 분할 분석 중 (${i + 1} / ${chunks.length} 구간 · 모델: ${getEffectiveModelId()})...`,
+                detail: '6시간 이상 장시간 녹음 안정 처리를 위해 구간별 원어·통역 대조를 수행합니다. 탭을 닫지 마세요.'
+              });
+// ... existing code ... -->
+      function openGmailModal() {
+        const m = getActiveMeeting();
+        if (!m) return;
+        if (!el('gmailTo').value.trim() && state.settings.defaultGmailTo) {
+          el('gmailTo').value = state.settings.defaultGmailTo;
+        }
+        el('gmailSubject').value = `[회의록] ${m.date} ${m.title}`;
+        el('gmailBody').value = buildPlainEmailBody(m);
+        el('modalGmail').classList.remove('hidden');
+      }
+// ... existing code ... -->
+      async function openSettingsModal() {
+        el('settingApiKey').value = state.settings.apiKey || '';
+        populateModelSelectOptions(state.settings.discoveredModels);
+        el('settingModel').value = state.settings.model || 'gemini-3.8-flash';
+        el('settingCustomModel').value = state.settings.customModel || '';
+        el('settingChunkMin').value = String(state.settings.chunkMinutes || 10);
+        el('settingDefaultLang').value = state.settings.targetLang || '한국어';
+        el('settingDefaultGmailTo').value = state.settings.defaultGmailTo || '';
+        el('apiTestResultBox').classList.add('hidden');
+
+        const stats = await AudioChunkStore.getAllStats();
+        const mb = (stats.bytes / (1024 * 1024)).toFixed(2);
+        el('storageSummaryText').textContent = `회의록 ${state.meetings.length}건 · 저장된 오디오 조각 ${stats.count}개 (${mb} MB)`;
+        el('modalSettings').classList.remove('hidden');
+      }
+
+      async function handleExternalAudioUpload(file) {
+        if (!file) return;
+        if (state.isRecording) {
+          showToast('녹음 진행 중에는 외부 오디오를 불러올 수 없습니다.', 'warning');
+          return;
+        }
+
+        const fresh = createBlankMeeting();
+        const cleanName = file.name.replace(/\.[^/.]+$/, '');
+        fresh.title = `외부 녹음 회의: ${cleanName}`;
+        fresh.status = 'AI 분석 대기';
+        fresh.chunkCount = 1;
+        state.meetings.unshift(fresh);
+        state.activeMeetingId = fresh.id;
+
+        const record = {
+          id: `${fresh.id}_chunk_0000`,
+          meetingId: fresh.id,
+          index: 0,
+          timestamp: Date.now(),
+          mimeType: sanitizeMimeType(file.type || 'audio/mpeg'),
+          size: file.size,
+          blob: file
+        };
+        await AudioChunkStore.saveChunk(record);
+        persistMeetings();
+        renderSidebar();
+        renderActiveMeeting();
+        await syncActiveMeetingChunkStats();
+        closeMobileSidebar();
+
+        showToast(`"${file.name}" 파일을 불러왔습니다. AI 자동 분석을 시작합니다.`, 'success');
+        await analyzeMeetingWithAI(fresh.id);
+      }
+// ... existing code ... -->
+        el('searchMeetings').addEventListener('input', (ev) => {
+          state.searchQuery = ev.target.value;
+          renderSidebar();
+        });
+
+        // External Audio Upload
+        el('btnUploadExternalAudio').addEventListener('click', () => el('inputExternalAudio').click());
+        el('inputExternalAudio').addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (file) handleExternalAudioUpload(file);
+          ev.target.value = '';
+        });
+
+        // Meeting Form Inputs
+// ... existing code ... -->
+        // Settings Modal
+        el('btnToggleApiVisible').addEventListener('click', (ev) => {
+          const inp = el('settingApiKey');
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          ev.target.textContent = show ? '숨김' : '보기';
+        });
+
+        el('btnDiscoverModels').addEventListener('click', async () => {
+          const key = el('settingApiKey').value.trim();
+          const box = el('apiTestResultBox');
+          box.classList.remove('hidden');
+          box.className = 'test-status-box loading';
+          box.textContent = '🔄 내 API 키에서 사용 가능한 Gemini 모델을 조회하는 중...';
+          try {
+            const models = await discoverAvailableModels(key);
+            if (models.length) {
+              state.settings.model = models[0];
+              state.settings.customModel = '';
+              el('settingCustomModel').value = '';
+              populateModelSelectOptions(models);
+              el('settingModel').value = models[0];
+              persistSettings();
+              box.className = 'test-status-box ok';
+              box.textContent = `✓ 총 ${models.length}개 사용 가능 모델 확인! 최적 모델 [${models[0]}]이 자동 선택되었습니다.`;
+              showToast(`사용 가능 모델 ${models.length}개 조회 완료 (${models[0]} 선택)`, 'success');
+            } else {
+              box.className = 'test-status-box err';
+              box.textContent = '⚠️ 사용 가능한 Gemini 생성 모델을 찾지 못했습니다. API 키 권한을 확인해주세요.';
+            }
+          } catch (err) {
+            box.className = 'test-status-box err';
+            box.textContent = `✕ 조회 실패: ${err.message || err}`;
+          }
+        });
+
+        el('btnTestApiConnection').addEventListener('click', async () => {
+          const key = el('settingApiKey').value.trim();
+          const selectedModel = el('settingCustomModel').value.trim() || el('settingModel').value;
+          const box = el('apiTestResultBox');
+          box.classList.remove('hidden');
+          box.className = 'test-status-box loading';
+          box.textContent = `⚡ [${selectedModel}] 모델로 연결 테스트 중...`;
+          try {
+            state.settings.apiKey = key;
+            state.settings.model = el('settingModel').value;
+            state.settings.customModel = el('settingCustomModel').value.trim();
+            await callGeminiAPI([{ text: 'Reply with OK only.' }], false, { apiKey: key, model: selectedModel });
+            const activeId = getEffectiveModelId();
+            el('settingModel').value = state.settings.model;
+            el('settingCustomModel').value = state.settings.customModel;
+            persistSettings();
+            box.className = 'test-status-box ok';
+            box.textContent = `✓ 연결 성공! 정상 작동 모델: ${activeId}`;
+            showToast(`API 연결 성공! (${activeId})`, 'success');
+          } catch (err) {
+            box.className = 'test-status-box err';
+            box.textContent = `✕ 연결 실패: ${err.message || err}`;
+          }
+        });
+
+        el('btnSaveSettings').addEventListener('click', () => {
+          state.settings.apiKey = el('settingApiKey').value.trim();
+          state.settings.model = el('settingModel').value || 'gemini-3.8-flash';
+          state.settings.customModel = el('settingCustomModel').value.trim();
+          state.settings.chunkMinutes = Number(el('settingChunkMin').value) || 10;
+          state.settings.targetLang = el('settingDefaultLang').value || '한국어';
+          state.settings.defaultGmailTo = el('settingDefaultGmailTo').value.trim();
+          el('selectTargetLang').value = state.settings.targetLang;
+          persistSettings();
+          closeAllModals();
+          showToast(`설정이 저장되었습니다. (활성 모델: ${getEffectiveModelId()})`, 'success');
+        });
+// ... existing code ... -->
+      function init() {
+        // Auto-migrate deprecated gemini-2.5-flash to gemini-3.8-flash
+        if (!state.settings.model || state.settings.model === 'gemini-2.5-flash') {
+          state.settings.model = 'gemini-3.8-flash';
+          persistSettings();
+        }
+
+        const savedMeetings = SafeStorage.get(STORAGE_MEETINGS_KEY, null);
+        if (Array.isArray(savedMeetings) && savedMeetings.length > 0) {
+          state.meetings = savedMeetings;
+        } else {
+          state.meetings = [createSampleMeeting()];
+          persistMeetings();
+        }
+        state.activeMeetingId = state.meetings[0].id;
+
+        el('selectTargetLang').value = state.settings.targetLang || '한국어';
+        populateModelSelectOptions(state.settings.discoveredModels);
+        setInterpFontSize(state.interpFontSize);
+        setInterpDrawerOpen(state.interpDrawerOpen);
+        updateAudioSourceBadge();
+        updateActiveModelBadge();
+        updateApiDotUI();
+        updateRecordingControlsUI();
+        renderSidebar();
+        renderActiveMeeting();
+        bindEvents();
+
+        syncActiveMeetingChunkStats().catch(() => {});
+      }
+// ... existing code ... -->
